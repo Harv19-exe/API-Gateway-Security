@@ -1,0 +1,1073 @@
+{
+  "scope": "Independent FT retrieval variants, not exact FT-ANN. Retrospective ATRDF split, fresh row indices, exact content exclusion across current partitions only. FT normal reference extra training; same labeled fit for TF-IDF and FT calibration, fusion uses extra validation half. No external data.",
+  "seed": 2603,
+  "sizes": {
+    "reference": {
+      "n": 6000,
+      "attack": 0
+    },
+    "fit": {
+      "n": 9434,
+      "attack": 2239
+    },
+    "validation": {
+      "n": 4000,
+      "attack": 930
+    },
+    "test": {
+      "n": 6000,
+      "attack": 1200
+    },
+    "family1": {
+      "n": 600,
+      "attack": 317
+    },
+    "family2": {
+      "n": 600,
+      "attack": 54
+    },
+    "family3": {
+      "n": 600,
+      "attack": 66
+    }
+  },
+  "removed": {
+    "reference": 0,
+    "fit": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "hashes": {
+    "4": "12295de3bfdb3481be5fb2c71a3c0d45107b3cb0cfa8bbfa07731bdf378eb179",
+    "1": "4490a7a9d306a25f55575b5cfbc4a6b4a7815e5ed1a797f0b2dafd4c1322acfe",
+    "2": "631fe0488c6e77e6e7795283de056b17b6be985925616a005881753d66aad4ab",
+    "3": "add9846820733535eb6a33df3931769df699d2c3fc9d618a84b16e892b2d0aea"
+  },
+  "cal_n": 2000,
+  "stack_n": 2000,
+  "ann_benchmark": {
+    "n": 500,
+    "exact_ms": 8.666957000059483,
+    "approx_ms": 6.525550999867846,
+    "max_distance_delta": 0.0
+  },
+  "models": {
+    "FT mean": {
+      "threshold": 0.17554831368728663,
+      "test": {
+        "n": 6000,
+        "precision": 0.9261213720316622,
+        "recall": 0.2925,
+        "f1": 0.44458518049398354,
+        "fpr": 0.005833333333333334,
+        "tn": 4772,
+        "fp": 28,
+        "fn": 849,
+        "tp": 351,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 254,
+            "recall": 0.4566929133858268
+          },
+          "Directory Traversal": {
+            "n": 121,
+            "recall": 0.17355371900826447
+          },
+          "LOG4J": {
+            "n": 124,
+            "recall": 0.008064516129032258
+          },
+          "Log Forging": {
+            "n": 115,
+            "recall": 0.13043478260869565
+          },
+          "RCE": {
+            "n": 107,
+            "recall": 0.11214953271028037
+          },
+          "SQL Injection": {
+            "n": 227,
+            "recall": 0.4008810572687225
+          },
+          "XSS": {
+            "n": 252,
+            "recall": 0.376984126984127
+          }
+        },
+        "pr_auc": 0.7427263536817603
+      },
+      "family1": {
+        "n": 600,
+        "precision": 0.968421052631579,
+        "recall": 0.2902208201892745,
+        "f1": 0.44660194174757284,
+        "fpr": 0.01060070671378092,
+        "tn": 280,
+        "fp": 3,
+        "fn": 225,
+        "tp": 92,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 87,
+            "recall": 0.06896551724137931
+          },
+          "Directory Traversal": {
+            "n": 42,
+            "recall": 0.09523809523809523
+          },
+          "LOG4J": {
+            "n": 36,
+            "recall": 0.0
+          },
+          "Log Forging": {
+            "n": 42,
+            "recall": 0.2619047619047619
+          },
+          "RCE": {
+            "n": 33,
+            "recall": 0.24242424242424243
+          },
+          "SQL Injection": {
+            "n": 77,
+            "recall": 0.8181818181818182
+          }
+        },
+        "pr_auc": 0.8382644563972962
+      },
+      "family2": {
+        "n": 600,
+        "precision": 0.6666666666666666,
+        "recall": 0.3333333333333333,
+        "f1": 0.4444444444444444,
+        "fpr": 0.016483516483516484,
+        "tn": 537,
+        "fp": 9,
+        "fn": 36,
+        "tp": 18,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 16,
+            "recall": 0.0
+          },
+          "Directory Traversal": {
+            "n": 9,
+            "recall": 0.1111111111111111
+          },
+          "LOG4J": {
+            "n": 5,
+            "recall": 0.0
+          },
+          "Log Forging": {
+            "n": 6,
+            "recall": 0.5
+          },
+          "RCE": {
+            "n": 5,
+            "recall": 0.2
+          },
+          "SQL Injection": {
+            "n": 13,
+            "recall": 1.0
+          }
+        },
+        "pr_auc": 0.41185591700361907
+      },
+      "family3": {
+        "n": 600,
+        "precision": 1.0,
+        "recall": 0.5454545454545454,
+        "f1": 0.7058823529411765,
+        "fpr": 0.0,
+        "tn": 534,
+        "fp": 0,
+        "fn": 30,
+        "tp": 36,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 18,
+            "recall": 0.8888888888888888
+          },
+          "Directory Traversal": {
+            "n": 5,
+            "recall": 0.0
+          },
+          "LOG4J": {
+            "n": 1,
+            "recall": 0.0
+          },
+          "Log Forging": {
+            "n": 4,
+            "recall": 0.0
+          },
+          "RCE": {
+            "n": 7,
+            "recall": 0.0
+          },
+          "SQL Injection": {
+            "n": 17,
+            "recall": 0.5882352941176471
+          },
+          "XSS": {
+            "n": 14,
+            "recall": 0.7142857142857143
+          }
+        },
+        "pr_auc": 0.8857241325647792
+      }
+    },
+    "FT IDF": {
+      "threshold": 0.17361801230541876,
+      "test": {
+        "n": 6000,
+        "precision": 0.8943089430894309,
+        "recall": 0.18333333333333332,
+        "f1": 0.30428769017980634,
+        "fpr": 0.005416666666666667,
+        "tn": 4774,
+        "fp": 26,
+        "fn": 980,
+        "tp": 220,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 254,
+            "recall": 0.3110236220472441
+          },
+          "Directory Traversal": {
+            "n": 121,
+            "recall": 0.35537190082644626
+          },
+          "LOG4J": {
+            "n": 124,
+            "recall": 0.008064516129032258
+          },
+          "Log Forging": {
+            "n": 115,
+            "recall": 0.11304347826086956
+          },
+          "RCE": {
+            "n": 107,
+            "recall": 0.06542056074766354
+          },
+          "SQL Injection": {
+            "n": 227,
+            "recall": 0.2511013215859031
+          },
+          "XSS": {
+            "n": 252,
+            "recall": 0.07936507936507936
+          }
+        },
+        "pr_auc": 0.6797859284781027
+      },
+      "family1": {
+        "n": 600,
+        "precision": 0.8454545454545455,
+        "recall": 0.29337539432176657,
+        "f1": 0.43559718969555034,
+        "fpr": 0.06007067137809187,
+        "tn": 266,
+        "fp": 17,
+        "fn": 224,
+        "tp": 93,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 87,
+            "recall": 0.022988505747126436
+          },
+          "Directory Traversal": {
+            "n": 42,
+            "recall": 0.21428571428571427
+          },
+          "LOG4J": {
+            "n": 36,
+            "recall": 0.08333333333333333
+          },
+          "Log Forging": {
+            "n": 42,
+            "recall": 0.6904761904761905
+          },
+          "RCE": {
+            "n": 33,
+            "recall": 0.030303030303030304
+          },
+          "SQL Injection": {
+            "n": 77,
+            "recall": 0.6363636363636364
+          }
+        },
+        "pr_auc": 0.7130872878243657
+      },
+      "family2": {
+        "n": 600,
+        "precision": 0.14942528735632185,
+        "recall": 0.24074074074074073,
+        "f1": 0.18439716312056736,
+        "fpr": 0.13553113553113552,
+        "tn": 472,
+        "fp": 74,
+        "fn": 41,
+        "tp": 13,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 16,
+            "recall": 0.0
+          },
+          "Directory Traversal": {
+            "n": 9,
+            "recall": 0.2222222222222222
+          },
+          "LOG4J": {
+            "n": 5,
+            "recall": 0.0
+          },
+          "Log Forging": {
+            "n": 6,
+            "recall": 0.3333333333333333
+          },
+          "RCE": {
+            "n": 5,
+            "recall": 0.0
+          },
+          "SQL Injection": {
+            "n": 13,
+            "recall": 0.6923076923076923
+          }
+        },
+        "pr_auc": 0.15478932654292704
+      },
+      "family3": {
+        "n": 600,
+        "precision": 1.0,
+        "recall": 0.2878787878787879,
+        "f1": 0.4470588235294118,
+        "fpr": 0.0,
+        "tn": 534,
+        "fp": 0,
+        "fn": 47,
+        "tp": 19,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 18,
+            "recall": 0.5555555555555556
+          },
+          "Directory Traversal": {
+            "n": 5,
+            "recall": 0.0
+          },
+          "LOG4J": {
+            "n": 1,
+            "recall": 0.0
+          },
+          "Log Forging": {
+            "n": 4,
+            "recall": 0.0
+          },
+          "RCE": {
+            "n": 7,
+            "recall": 0.0
+          },
+          "SQL Injection": {
+            "n": 17,
+            "recall": 0.5294117647058824
+          },
+          "XSS": {
+            "n": 14,
+            "recall": 0.0
+          }
+        },
+        "pr_auc": 0.8197952474703681
+      }
+    },
+    "FT field max": {
+      "threshold": 0.21798791749764956,
+      "test": {
+        "n": 6000,
+        "precision": 0.8412698412698413,
+        "recall": 0.08833333333333333,
+        "f1": 0.15987933634992457,
+        "fpr": 0.004166666666666667,
+        "tn": 4780,
+        "fp": 20,
+        "fn": 1094,
+        "tp": 106,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 254,
+            "recall": 0.0
+          },
+          "Directory Traversal": {
+            "n": 121,
+            "recall": 0.8181818181818182
+          },
+          "LOG4J": {
+            "n": 124,
+            "recall": 0.008064516129032258
+          },
+          "Log Forging": {
+            "n": 115,
+            "recall": 0.0
+          },
+          "RCE": {
+            "n": 107,
+            "recall": 0.0
+          },
+          "SQL Injection": {
+            "n": 227,
+            "recall": 0.02643171806167401
+          },
+          "XSS": {
+            "n": 252,
+            "recall": 0.0
+          }
+        },
+        "pr_auc": 0.740348966406487
+      },
+      "family1": {
+        "n": 600,
+        "precision": 0.6779661016949152,
+        "recall": 0.12618296529968454,
+        "f1": 0.2127659574468085,
+        "fpr": 0.06713780918727916,
+        "tn": 264,
+        "fp": 19,
+        "fn": 277,
+        "tp": 40,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 87,
+            "recall": 0.0
+          },
+          "Directory Traversal": {
+            "n": 42,
+            "recall": 0.7619047619047619
+          },
+          "LOG4J": {
+            "n": 36,
+            "recall": 0.05555555555555555
+          },
+          "Log Forging": {
+            "n": 42,
+            "recall": 0.0
+          },
+          "RCE": {
+            "n": 33,
+            "recall": 0.0
+          },
+          "SQL Injection": {
+            "n": 77,
+            "recall": 0.07792207792207792
+          }
+        },
+        "pr_auc": 0.7258920795859795
+      },
+      "family2": {
+        "n": 600,
+        "precision": 0.2857142857142857,
+        "recall": 0.18518518518518517,
+        "f1": 0.2247191011235955,
+        "fpr": 0.045787545787545784,
+        "tn": 521,
+        "fp": 25,
+        "fn": 44,
+        "tp": 10,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 16,
+            "recall": 0.0
+          },
+          "Directory Traversal": {
+            "n": 9,
+            "recall": 0.6666666666666666
+          },
+          "LOG4J": {
+            "n": 5,
+            "recall": 0.2
+          },
+          "Log Forging": {
+            "n": 6,
+            "recall": 0.0
+          },
+          "RCE": {
+            "n": 5,
+            "recall": 0.0
+          },
+          "SQL Injection": {
+            "n": 13,
+            "recall": 0.23076923076923078
+          }
+        },
+        "pr_auc": 0.3252526022912895
+      },
+      "family3": {
+        "n": 600,
+        "precision": 0.19230769230769232,
+        "recall": 0.07575757575757576,
+        "f1": 0.10869565217391304,
+        "fpr": 0.03932584269662921,
+        "tn": 513,
+        "fp": 21,
+        "fn": 61,
+        "tp": 5,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 18,
+            "recall": 0.0
+          },
+          "Directory Traversal": {
+            "n": 5,
+            "recall": 0.8
+          },
+          "LOG4J": {
+            "n": 1,
+            "recall": 0.0
+          },
+          "Log Forging": {
+            "n": 4,
+            "recall": 0.0
+          },
+          "RCE": {
+            "n": 7,
+            "recall": 0.0
+          },
+          "SQL Injection": {
+            "n": 17,
+            "recall": 0.058823529411764705
+          },
+          "XSS": {
+            "n": 14,
+            "recall": 0.0
+          }
+        },
+        "pr_auc": 0.44677417238597217
+      }
+    },
+    "TF-IDF": {
+      "threshold": -1.0563511223334183,
+      "test": {
+        "n": 6000,
+        "precision": 0.979328165374677,
+        "recall": 0.9475,
+        "f1": 0.963151207115629,
+        "fpr": 0.005,
+        "tn": 4776,
+        "fp": 24,
+        "fn": 63,
+        "tp": 1137,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 254,
+            "recall": 0.9960629921259843
+          },
+          "Directory Traversal": {
+            "n": 121,
+            "recall": 1.0
+          },
+          "LOG4J": {
+            "n": 124,
+            "recall": 0.5
+          },
+          "Log Forging": {
+            "n": 115,
+            "recall": 1.0
+          },
+          "RCE": {
+            "n": 107,
+            "recall": 1.0
+          },
+          "SQL Injection": {
+            "n": 227,
+            "recall": 1.0
+          },
+          "XSS": {
+            "n": 252,
+            "recall": 1.0
+          }
+        },
+        "pr_auc": 0.981208100986124
+      },
+      "family1": {
+        "n": 600,
+        "precision": 1.0,
+        "recall": 0.9463722397476341,
+        "f1": 0.9724473257698542,
+        "fpr": 0.0,
+        "tn": 283,
+        "fp": 0,
+        "fn": 17,
+        "tp": 300,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 87,
+            "recall": 1.0
+          },
+          "Directory Traversal": {
+            "n": 42,
+            "recall": 1.0
+          },
+          "LOG4J": {
+            "n": 36,
+            "recall": 0.5277777777777778
+          },
+          "Log Forging": {
+            "n": 42,
+            "recall": 1.0
+          },
+          "RCE": {
+            "n": 33,
+            "recall": 1.0
+          },
+          "SQL Injection": {
+            "n": 77,
+            "recall": 1.0
+          }
+        },
+        "pr_auc": 0.9868233678224988
+      },
+      "family2": {
+        "n": 600,
+        "precision": 1.0,
+        "recall": 0.9629629629629629,
+        "f1": 0.9811320754716981,
+        "fpr": 0.0,
+        "tn": 546,
+        "fp": 0,
+        "fn": 2,
+        "tp": 52,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 16,
+            "recall": 1.0
+          },
+          "Directory Traversal": {
+            "n": 9,
+            "recall": 1.0
+          },
+          "LOG4J": {
+            "n": 5,
+            "recall": 0.6
+          },
+          "Log Forging": {
+            "n": 6,
+            "recall": 1.0
+          },
+          "RCE": {
+            "n": 5,
+            "recall": 1.0
+          },
+          "SQL Injection": {
+            "n": 13,
+            "recall": 1.0
+          }
+        },
+        "pr_auc": 0.974329976516901
+      },
+      "family3": {
+        "n": 600,
+        "precision": 0.9850746268656716,
+        "recall": 1.0,
+        "f1": 0.9924812030075187,
+        "fpr": 0.0018726591760299626,
+        "tn": 533,
+        "fp": 1,
+        "fn": 0,
+        "tp": 66,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 18,
+            "recall": 1.0
+          },
+          "Directory Traversal": {
+            "n": 5,
+            "recall": 1.0
+          },
+          "LOG4J": {
+            "n": 1,
+            "recall": 1.0
+          },
+          "Log Forging": {
+            "n": 4,
+            "recall": 1.0
+          },
+          "RCE": {
+            "n": 7,
+            "recall": 1.0
+          },
+          "SQL Injection": {
+            "n": 17,
+            "recall": 1.0
+          },
+          "XSS": {
+            "n": 14,
+            "recall": 1.0
+          }
+        },
+        "pr_auc": 1.0
+      }
+    },
+    "FT calibrated": {
+      "threshold": 1.5794843406246428,
+      "test": {
+        "n": 6000,
+        "precision": 0.9582664526484751,
+        "recall": 0.4975,
+        "f1": 0.6549643444871092,
+        "fpr": 0.005416666666666667,
+        "tn": 4774,
+        "fp": 26,
+        "fn": 603,
+        "tp": 597,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 254,
+            "recall": 0.6062992125984252
+          },
+          "Directory Traversal": {
+            "n": 121,
+            "recall": 1.0
+          },
+          "LOG4J": {
+            "n": 124,
+            "recall": 0.016129032258064516
+          },
+          "Log Forging": {
+            "n": 115,
+            "recall": 0.0782608695652174
+          },
+          "RCE": {
+            "n": 107,
+            "recall": 0.411214953271028
+          },
+          "SQL Injection": {
+            "n": 227,
+            "recall": 0.5286343612334802
+          },
+          "XSS": {
+            "n": 252,
+            "recall": 0.5833333333333334
+          }
+        },
+        "pr_auc": 0.8784133473580246
+      },
+      "family1": {
+        "n": 600,
+        "precision": 0.7713178294573644,
+        "recall": 0.6277602523659306,
+        "f1": 0.6921739130434783,
+        "fpr": 0.20848056537102475,
+        "tn": 224,
+        "fp": 59,
+        "fn": 118,
+        "tp": 199,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 87,
+            "recall": 0.25287356321839083
+          },
+          "Directory Traversal": {
+            "n": 42,
+            "recall": 1.0
+          },
+          "LOG4J": {
+            "n": 36,
+            "recall": 0.25
+          },
+          "Log Forging": {
+            "n": 42,
+            "recall": 0.6190476190476191
+          },
+          "RCE": {
+            "n": 33,
+            "recall": 0.7272727272727273
+          },
+          "SQL Injection": {
+            "n": 77,
+            "recall": 0.987012987012987
+          }
+        },
+        "pr_auc": 0.772038726201985
+      },
+      "family2": {
+        "n": 600,
+        "precision": 0.1875,
+        "recall": 0.6111111111111112,
+        "f1": 0.28695652173913044,
+        "fpr": 0.2619047619047619,
+        "tn": 403,
+        "fp": 143,
+        "fn": 21,
+        "tp": 33,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 16,
+            "recall": 0.0625
+          },
+          "Directory Traversal": {
+            "n": 9,
+            "recall": 1.0
+          },
+          "LOG4J": {
+            "n": 5,
+            "recall": 0.2
+          },
+          "Log Forging": {
+            "n": 6,
+            "recall": 1.0
+          },
+          "RCE": {
+            "n": 5,
+            "recall": 0.6
+          },
+          "SQL Injection": {
+            "n": 13,
+            "recall": 1.0
+          }
+        },
+        "pr_auc": 0.34282898201419915
+      },
+      "family3": {
+        "n": 600,
+        "precision": 0.7397260273972602,
+        "recall": 0.8181818181818182,
+        "f1": 0.7769784172661871,
+        "fpr": 0.035580524344569285,
+        "tn": 515,
+        "fp": 19,
+        "fn": 12,
+        "tp": 54,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 18,
+            "recall": 1.0
+          },
+          "Directory Traversal": {
+            "n": 5,
+            "recall": 1.0
+          },
+          "LOG4J": {
+            "n": 1,
+            "recall": 0.0
+          },
+          "Log Forging": {
+            "n": 4,
+            "recall": 0.0
+          },
+          "RCE": {
+            "n": 7,
+            "recall": 0.8571428571428571
+          },
+          "SQL Injection": {
+            "n": 17,
+            "recall": 0.8823529411764706
+          },
+          "XSS": {
+            "n": 14,
+            "recall": 0.7142857142857143
+          }
+        },
+        "pr_auc": 0.8882238383085439
+      }
+    },
+    "TF-IDF + FT": {
+      "threshold": -0.6415921737724735,
+      "test": {
+        "n": 6000,
+        "precision": 0.9668367346938775,
+        "recall": 0.9475,
+        "f1": 0.9570707070707071,
+        "fpr": 0.008125,
+        "tn": 4761,
+        "fp": 39,
+        "fn": 63,
+        "tp": 1137,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 254,
+            "recall": 0.9960629921259843
+          },
+          "Directory Traversal": {
+            "n": 121,
+            "recall": 1.0
+          },
+          "LOG4J": {
+            "n": 124,
+            "recall": 0.5
+          },
+          "Log Forging": {
+            "n": 115,
+            "recall": 1.0
+          },
+          "RCE": {
+            "n": 107,
+            "recall": 1.0
+          },
+          "SQL Injection": {
+            "n": 227,
+            "recall": 1.0
+          },
+          "XSS": {
+            "n": 252,
+            "recall": 1.0
+          }
+        },
+        "pr_auc": 0.9784517807926432
+      },
+      "family1": {
+        "n": 600,
+        "precision": 0.9771986970684039,
+        "recall": 0.9463722397476341,
+        "f1": 0.9615384615384616,
+        "fpr": 0.024734982332155476,
+        "tn": 276,
+        "fp": 7,
+        "fn": 17,
+        "tp": 300,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 87,
+            "recall": 1.0
+          },
+          "Directory Traversal": {
+            "n": 42,
+            "recall": 1.0
+          },
+          "LOG4J": {
+            "n": 36,
+            "recall": 0.5277777777777778
+          },
+          "Log Forging": {
+            "n": 42,
+            "recall": 1.0
+          },
+          "RCE": {
+            "n": 33,
+            "recall": 1.0
+          },
+          "SQL Injection": {
+            "n": 77,
+            "recall": 1.0
+          }
+        },
+        "pr_auc": 0.9865251169157975
+      },
+      "family2": {
+        "n": 600,
+        "precision": 0.9811320754716981,
+        "recall": 0.9629629629629629,
+        "f1": 0.9719626168224299,
+        "fpr": 0.0018315018315018315,
+        "tn": 545,
+        "fp": 1,
+        "fn": 2,
+        "tp": 52,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 16,
+            "recall": 1.0
+          },
+          "Directory Traversal": {
+            "n": 9,
+            "recall": 1.0
+          },
+          "LOG4J": {
+            "n": 5,
+            "recall": 0.6
+          },
+          "Log Forging": {
+            "n": 6,
+            "recall": 1.0
+          },
+          "RCE": {
+            "n": 5,
+            "recall": 1.0
+          },
+          "SQL Injection": {
+            "n": 13,
+            "recall": 1.0
+          }
+        },
+        "pr_auc": 0.9760254782897069
+      },
+      "family3": {
+        "n": 600,
+        "precision": 0.9850746268656716,
+        "recall": 1.0,
+        "f1": 0.9924812030075187,
+        "fpr": 0.0018726591760299626,
+        "tn": 533,
+        "fp": 1,
+        "fn": 0,
+        "tp": 66,
+        "by_attack": {
+          "Cookie Injection": {
+            "n": 18,
+            "recall": 1.0
+          },
+          "Directory Traversal": {
+            "n": 5,
+            "recall": 1.0
+          },
+          "LOG4J": {
+            "n": 1,
+            "recall": 1.0
+          },
+          "Log Forging": {
+            "n": 4,
+            "recall": 1.0
+          },
+          "RCE": {
+            "n": 7,
+            "recall": 1.0
+          },
+          "SQL Injection": {
+            "n": 17,
+            "recall": 1.0
+          },
+          "XSS": {
+            "n": 14,
+            "recall": 1.0
+          }
+        },
+        "pr_auc": 1.0
+      }
+    }
+  },
+  "paired_ci_vs_tfidf": {
+    "FT calibrated": {
+      "fpr": {
+        "delta": 0.0004166666666666667,
+        "ci95": [
+          -0.002296875,
+          0.003125
+        ],
+        "n": 4800
+      },
+      "log4j_recall": {
+        "delta": -0.4838709677419355,
+        "ci95": [
+          -0.5725806451612904,
+          -0.3951612903225806
+        ],
+        "n": 124
+      }
+    },
+    "TF-IDF + FT": {
+      "fpr": {
+        "delta": 0.003125,
+        "ci95": [
+          0.00125,
+          0.005208333333333333
+        ],
+        "n": 4800
+      },
+      "log4j_recall": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 124
+      }
+    }
+  },
+  "elapsed_s": 114.87714368399975
+}

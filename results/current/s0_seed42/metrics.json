@@ -1,0 +1,123 @@
+{
+  "status": "EXPERIMENTAL_BASELINE_NOT_PAPER_REPLICATION",
+  "experiment": "S0_TABULAR_LOGISTIC_SANITY_BASELINE",
+  "evidence_type": "UNVERIFIED_LOCAL_DATASET_S0",
+  "source_file": "data/processed/atrdf_dataset4_s0.csv",
+  "source_sha256": "f390afebb5e314e1f9960327c9a5c068eaca19734fc18f026c38ad4e7c2c3f75",
+  "model": "LogisticRegression + selected pre-decision features (NOT HRAL/MRG/FT-ANN)",
+  "features": [
+    "request_bytes",
+    "http_method",
+    "endpoint_category",
+    "url_length",
+    "query_param_count",
+    "body_bytes",
+    "header_count",
+    "path_depth"
+  ],
+  "numeric_features": [
+    "request_bytes",
+    "url_length",
+    "query_param_count",
+    "body_bytes",
+    "header_count",
+    "path_depth"
+  ],
+  "categorical_features": [
+    "http_method",
+    "endpoint_category"
+  ],
+  "positive_label": "attack",
+  "observed_labels": [
+    "attack",
+    "normal"
+  ],
+  "group_split_column": null,
+  "group_strategy": "FEATURE_SHA256_GROUPS_NO_SESSION_INFORMATION",
+  "seed": 42,
+  "samples": {
+    "train": 109501,
+    "validation": 33696,
+    "test": 39570
+  },
+  "class_counts": {
+    "train": {
+      "benign": 86073,
+      "attack": 23428
+    },
+    "validation": {
+      "benign": 25682,
+      "attack": 8014
+    },
+    "test": {
+      "benign": 31676,
+      "attack": 7894
+    }
+  },
+  "validation_selected_threshold": 0.45,
+  "validation": {
+    "samples": 33696,
+    "precision": 0.9993282278651081,
+    "recall": 0.928125779885201,
+    "f1": 0.9624118522352332,
+    "pr_auc": 0.9628649257368976,
+    "tp": 7438,
+    "tn": 25677,
+    "fp": 5,
+    "fn": 576,
+    "false_positive_rate": 0.000194688887158321
+  },
+  "test": {
+    "samples": 39570,
+    "precision": 0.9991796554552912,
+    "recall": 0.925766404864454,
+    "f1": 0.9610731194108364,
+    "pr_auc": 0.9616422856346871,
+    "tp": 7308,
+    "tn": 31670,
+    "fp": 6,
+    "fn": 586,
+    "false_positive_rate": 0.00018941785578987247
+  },
+  "duplicate_feature_fingerprints_across_splits": 0,
+  "leakage_warning": null,
+  "fit_seconds": 0.6932101569999531,
+  "test_batch_eval_seconds": 0.020072241999969265,
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.8.0"
+  },
+  "warning": "S0 not a paper reproduction. Synthetic results are not scientific evidence; batch time is NOT live p95 Gateway latency.",
+  "test_recall_by_attack_type": {
+    "Cookie Injection": {
+      "n": 1577,
+      "recall": 1.0
+    },
+    "Directory Traversal": {
+      "n": 823,
+      "recall": 0.9939246658566221
+    },
+    "LOG4J": {
+      "n": 745,
+      "recall": 0.23221476510067113
+    },
+    "Log Forging": {
+      "n": 795,
+      "recall": 0.9962264150943396
+    },
+    "RCE": {
+      "n": 829,
+      "recall": 1.0
+    },
+    "SQL Injection": {
+      "n": 1526,
+      "recall": 0.9960681520314548
+    },
+    "XSS": {
+      "n": 1599,
+      "recall": 1.0
+    }
+  }
+}

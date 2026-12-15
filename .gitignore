@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+outputs/*
+!outputs/.gitkeep
+*.joblib
+runtime/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Cloud credentials and local data must never enter Git.
+.env
+.env.*
+*.pem
+*.key
+*.zip

@@ -1,0 +1,179 @@
+{
+  "version": "BUSINESS-normal-hybrid-20261208",
+  "domain": "business-lab",
+  "training": {
+    "scope": "Synthetic localhost lab domain, not CSIC or production",
+    "split": "Sessions and quantity ranges disjoint; repeated static GET/typed canonical patterns intentionally overlap",
+    "sizes": {
+      "reference": 600,
+      "rank": 300,
+      "cal": 300,
+      "test": 300,
+      "attack_test": 240
+    },
+    "seed": 42,
+    "threshold": "normal-only order statistic <=1% calibration",
+    "selection": "Frozen protocol before evaluation; single candidate, no test tuning",
+    "hashes": {
+      "reference": "3b850139614d6b994240264912248eaa68a8556170251bc8661653467327edeb",
+      "rank": "e8630abfa33ff5c50b5af1aec749db8856eb256b1733524c8a5df8b99cdd9e9b",
+      "cal": "dd9a6098f83e2d64b621110166b5693ae4a2a5afe4e0e6ba57f7f13e67e05a0f",
+      "test": "b686dc26d4bd0340fdab04a932c3001a20b920eecbe3caf9b6a046b2b6066aaa",
+      "attack_test": "10d256144a0f0ae812f78390659036427fb592fbc1bbc631c0b86243cab67cf5"
+    }
+  },
+  "fasttext": {
+    "backend": "subword-cbow-pytorch-cpu-v1",
+    "vector_size": 100,
+    "window": 5,
+    "epochs": 5,
+    "min_count": 1,
+    "seed": 42,
+    "bucket": 20000,
+    "subword_range": [
+      3,
+      6
+    ],
+    "negatives": 5,
+    "optimizer": "SparseAdam",
+    "learning_rate": 0.003,
+    "requested_legacy_alpha": 0.05,
+    "sampling_threshold": 0.001
+  },
+  "vocabulary": [
+    "\"",
+    ",",
+    "-",
+    "/",
+    ":",
+    "<",
+    ">",
+    "application",
+    "content",
+    "id",
+    "int",
+    "json",
+    "orders",
+    "positive",
+    "product",
+    "products",
+    "quantity",
+    "type",
+    "{",
+    "}"
+  ],
+  "tree": {
+    "methods": {},
+    "children": [
+      {
+        "kind": "static",
+        "value": "orders",
+        "node": {
+          "methods": {
+            "GET": {},
+            "POST": {}
+          },
+          "children": [
+            {
+              "kind": "static",
+              "value": "<id>",
+              "node": {
+                "methods": {
+                  "PATCH": {},
+                  "DELETE": {}
+                },
+                "children": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "kind": "static",
+        "value": "products",
+        "node": {
+          "methods": {
+            "GET": {}
+          },
+          "children": []
+        }
+      }
+    ]
+  },
+  "body_shapes": {
+    "GET /products": [
+      "empty"
+    ],
+    "GET /orders": [
+      "empty"
+    ],
+    "POST /orders": [
+      "{\"product_id\":\"positive-int\",\"quantity\":\"positive-int\"}"
+    ],
+    "PATCH /orders/<id>": [
+      "{\"quantity\":\"positive-int\"}"
+    ],
+    "DELETE /orders/<id>": [
+      "empty"
+    ]
+  },
+  "ae_training_losses": [
+    0.14098534762859344,
+    0.05964632948239645,
+    0.023706182713309924,
+    0.010492773534109195,
+    0.006800199076533318,
+    0.004415850636238853,
+    0.005365154910832643,
+    0.0018399090071519217,
+    0.0014755663524071375,
+    0.0008487051585689187,
+    0.0009603363508358598,
+    0.0006350226157034437,
+    0.0004720199635873238,
+    0.0003248506124752263,
+    0.0012721818734038,
+    0.0006073606099622945,
+    0.0006061791759566404,
+    0.0003217396764860799,
+    0.00033290761445338527,
+    0.0001142087245049576
+  ],
+  "ft_training_losses": [
+    4.152608526972028,
+    4.082839062548811,
+    3.8921725449726723,
+    3.5880684718439135,
+    3.224559898584918
+  ],
+  "ft_training_examples": [
+    1506,
+    1438,
+    1477,
+    1475,
+    1464
+  ],
+  "scientific_scope": "Normal-only synthetic CRUD lab adaptation; no production/CSIC generalization claim",
+  "behavior_policy": "alert-only",
+  "behavior_scope": "Synthetic lab; drift above normal calibration support; not validated on real attack trace",
+  "threshold": 0.8,
+  "calibration_fpr": 0.0,
+  "behavior_drift": 0.81,
+  "behavior_threshold": 1.0,
+  "numerical_precision": "float64 raw, round10; rank left; strict > threshold",
+  "inference": "numpy-cpu",
+  "retrieval": "exact cosine k=3",
+  "weights_sha256": "b2ac8c682ab04ff54aef69f5793a7b6d9a6126b96ebcba8629fe8fbdd64efbfc",
+  "lab_evaluation": {
+    "tn": 300,
+    "fp": 0,
+    "fn": 0,
+    "tp": 240,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "pr_auc": 1.0
+  }
+}

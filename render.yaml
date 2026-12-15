@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: api-gateway-security-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: DEMO_PASSWORD
+        sync: false
