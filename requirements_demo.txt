@@ -1,9 +1,0 @@
-# Artifact versions used to train S0/S1 (avoid incompatible joblib loading).
-numpy==2.3.5
-pandas==2.2.3
-scikit-learn==1.8.0
-joblib==1.5.3
-pytest==9.0.2
-fastapi==0.128.2
-uvicorn==0.48.0
-httpx==0.28.1

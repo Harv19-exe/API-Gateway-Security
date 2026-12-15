@@ -1,4 +1,0 @@
--r requirements_demo.txt
-torch==2.10.0
-gensim==4.4.0
-scipy==1.17.0

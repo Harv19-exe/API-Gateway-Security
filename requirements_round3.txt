@@ -1,4 +1,0 @@
--r requirements_demo.txt
--r requirements_mrg.txt
-gensim>=4.3,<5
-scipy>=1.12,<2

@@ -1,7 +1,0 @@
-# VI: Môi trường train thực đã chạy, tách khỏi runtime NumPy 2.2.6 phục vụ.
-numpy==1.26.4
-pandas==2.3.3
-scipy==1.15.3
-scikit-learn==1.7.2
-joblib==1.5.3
-torch==2.2.1+cu121
